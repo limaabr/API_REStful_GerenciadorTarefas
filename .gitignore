@@ -1,0 +1,29 @@
+# ---- Python básico ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- Ambiente virtual ----
+venv/
+.env/
+*.env
+
+# ---- Logs ----
+*.log
+
+# ---- Configurações de editor ----
+.vscode/
+.idea/
+
+# ---- Arquivos de sistema ----
+.DS_Store
+Thumbs.db
+
+# ---- Cache de dependências/Build ----
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# ---- Docker (opcional, se gerar arquivos locais) ----
+docker-compose.override.yml
