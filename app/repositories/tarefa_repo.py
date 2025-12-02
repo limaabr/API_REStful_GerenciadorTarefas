@@ -1,6 +1,5 @@
 # Aqui ficam as funções puras.
-# Elas Receboem dados e salvam no banco".
-# Create, Read, Update, Delete.
+# Elas Receboem dados de pessoas e salvam no banco.
 
 
 from sqlalchemy.orm import Session                                                      # Sessão para tipagem (ajuda o editor)
@@ -24,16 +23,11 @@ def create_tarefa(db: Session, tarefa: schemas.TarefaCreate):                   
     db.refresh(db_tarefa)
     return db_tarefa
 
-                                                                                        # Função para DELETAR
-def delete_tarefa(db: Session, tarefa_id: int):
-    db_tarefa = get_tarefa(db, tarefa_id)
-    if db_tarefa:
-        db.delete(db_tarefa)
-        db.commit()
-    return db_tarefa
+def get_tarefas_por_pessoa(db: Session, pessoa_id: int):
+    return db.query(models.Tarefa).filter(models.Tarefa.pessoa_id == pessoa_id).all()
 
-                                                                                        # Função para ATUALIZAR (Update)
-def update_tarefa(db: Session, tarefa_id: int, tarefa: schemas.TarefaCreate):
+
+def update_tarefa(db: Session, tarefa_id: int, tarefa: schemas.TarefaCreate):           # Função para ATUALIZAR (Update)
                                                                                         # 1. Busca a tarefa existente
     db_tarefa = get_tarefa(db, tarefa_id)
     
@@ -46,8 +40,16 @@ def update_tarefa(db: Session, tarefa_id: int, tarefa: schemas.TarefaCreate):
     db_tarefa.titulo = tarefa.titulo
     db_tarefa.descricao = tarefa.descricao
     db_tarefa.concluida = tarefa.concluida
+    db_tarefa.pessoa_id = tarefa.pessoa_id
     
                                                                                         # 4. Salva
     db.commit()
     db.refresh(db_tarefa)
+    return db_tarefa
+
+def delete_tarefa(db: Session, tarefa_id: int):                                         # Função para DELETAR tarefa
+    db_tarefa = get_tarefa(db, tarefa_id)
+    if db_tarefa:
+        db.delete(db_tarefa)
+        db.commit()
     return db_tarefa
