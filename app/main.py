@@ -14,7 +14,7 @@ app = FastAPI()                                                                 
 # Rota: CRIAR
 @app.post("/pessoas/",response_model=schemas.PessoaResponse)                               # FastAPI valida o JSON com esse schema
 def create_pessoa(pessoa: schemas.PessoaCreate, db: Session = Depends(database.get_db)):
-    # Opcional: garantir e-mail único
+    # garantir e-mail único
     pessoa_existente = pessoa_repo.get_pessoa_por_email(db, pessoa.email)
     if pessoa_existente:
         raise HTTPException(status_code=400, detail="E-mail já cadastrado")
@@ -75,7 +75,7 @@ def read_tarefa(
         raise HTTPException(status_code=404, detail="Tarefa não encontrada")
     return tarefa
 
-
+# Rota: update de tarefa
 @app.put("/tarefas/{tarefa_id}", response_model=schemas.TarefaResponse)
 def update_tarefa(
     tarefa_id: int,
