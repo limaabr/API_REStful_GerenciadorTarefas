@@ -26,6 +26,7 @@ def create_pessoa(pessoa: schemas.PessoaCreate, db: Session = Depends(database.g
 def read_pessoas(skip: int = 0, limit: int = 100, db: Session = Depends(database.get_db)):
     return pessoa_repo.get_pessoas(db, skip=skip, limit=limit)
 
+# Rota: Listar pessoa unica
 @app.get("/pessoas/{pessoa_id}", response_model=schemas.PessoaResponse)
 def read_pessoa(
     pessoa_id: int,
