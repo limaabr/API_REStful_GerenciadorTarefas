@@ -35,7 +35,6 @@ Camadas principais:
 
 ### Estrutura de Pastas
 
-```text
 .
 ├── .env                  # Variáveis de ambiente (NÃO versionar)
 ├── .gitignore
@@ -46,4 +45,7 @@ Camadas principais:
     ├── database.py       # Conexão com o banco e sessão
     ├── models.py         # Modelos/Tabelas (SQLAlchemy)
     ├── schemas.py        # Schemas de entrada/saída (Pydantic)
-    └── crud.py           # Funções de CRUD (lógica de acesso a dados)
+    └── repositories/
+             ├── __init__.py
+             ├── pessoa_repo.py
+             ├── tarefa_repo.py
